@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Player
+Exec=glass-player %F
+Icon=org.glassos.player
+Categories=AudioVideo;Player;Audio;Video;
+MimeType=audio/aac;audio/flac;audio/mp4;audio/mpeg;audio/ogg;audio/opus;audio/wav;video/mp4;video/x-matroska;video/webm;video/x-msvideo;
+Terminal=false

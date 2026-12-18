@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Editor
+Exec=glass-editor %F
+Icon=org.glassos.editor
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/markdown;text/css;text/csv;application/json;application/x-shellscript;text/x-python;text/x-c++src;text/x-c++hdr;text/x-csrc;text/javascript;application/x-yaml;application/toml;text/x-log;application/xml;
+Terminal=false

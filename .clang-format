@@ -1,0 +1,5 @@
+BasedOnStyle: WebKit
+ColumnLimit: 130
+AllowShortFunctionsOnASingleLine: All
+BreakConstructorInitializers: AfterColon
+PointerAlignment: Right

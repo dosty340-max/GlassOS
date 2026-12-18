@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Blocks
+Comment=Slide and join the tiles
+Exec=glass-blocks
+Icon=org.glassos.blocks
+Terminal=false
+Categories=Game;LogicGame;
+StartupNotify=true

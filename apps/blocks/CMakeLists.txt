@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.31)
+project(GlassBlocks VERSION 1.0 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Quick)
+qt_standard_project_setup(REQUIRES 6.8)
+
+qt_add_executable(glass-blocks main.cpp game.h game.cpp)
+qt_add_qml_module(glass-blocks URI Blocks VERSION 1.0 QML_FILES qml/Main.qml)
+target_link_libraries(glass-blocks PRIVATE Qt6::Quick)
+
+if(BUILD_TESTING)
+    add_executable(blocks_test tests/blocks_test.cpp game.h game.cpp)
+    target_include_directories(blocks_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(blocks_test PRIVATE Qt6::Core)
+endif()
+
+include(GNUInstallDirs)
+install(TARGETS glass-blocks RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES org.glassos.blocks.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES org.glassos.blocks.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Photos
+Exec=glass-photos %f
+Icon=org.glassos.photos
+Categories=Graphics;Viewer;
+MimeType=image/png;image/jpeg;image/webp;image/gif;image/svg+xml;
+Terminal=false

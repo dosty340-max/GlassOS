@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Monitor
+Exec=glass-monitor
+Icon=org.glassos.monitor
+Categories=System;Monitor;
+Terminal=false

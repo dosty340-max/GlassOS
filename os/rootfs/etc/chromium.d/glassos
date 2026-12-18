@@ -1,0 +1,1 @@
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-first-run --ozone-platform-hint=auto --disable-features=NtpFooter"

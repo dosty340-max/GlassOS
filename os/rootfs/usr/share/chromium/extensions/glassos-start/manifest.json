@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "GlassOS start page",
+  "version": "1.0",
+  "chrome_url_overrides": { "newtab": "start.html" },
+  "background": { "service_worker": "first-tab.js" },
+  "permissions": ["search", "topSites", "favicon", "tabs"]
+}

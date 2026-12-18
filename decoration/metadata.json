@@ -1,0 +1,4 @@
+{
+  "KPlugin": { "Id": "org.glassos.decoration", "Name": "GlassOS" },
+  "org.kde.kdecoration3": { "defaultTheme": "GlassOS" }
+}

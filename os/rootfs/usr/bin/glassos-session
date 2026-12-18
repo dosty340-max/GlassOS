@@ -1,0 +1,12 @@
+#!/bin/sh
+# Starts the compositor; KWin starts the shell once Wayland is up.
+export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GlassOS XDG_SESSION_DESKTOP=GlassOS
+export QT_QPA_PLATFORM="wayland;xcb" QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+export XCURSOR_THEME=Bibata-Modern-Classic XCURSOR_SIZE=24
+export QT_QUICK_CONTROLS_STYLE=GlassStyle
+export KWIN_COMPOSE=O2   # keep GL compositing (and blur) even on llvmpipe
+cd "$HOME"
+# --no-lockscreen: the built-in locker has no interface here and would block the screen when idle.
+# Our own lock screen comes with milestone 4.
+exec kwin_wayland_wrapper --no-lockscreen --xwayland /usr/libexec/glassos/session-children \
+  2>"${XDG_RUNTIME_DIR:-/tmp}/glassos-session.log"

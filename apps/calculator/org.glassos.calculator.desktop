@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+Exec=glass-calculator
+Icon=org.glassos.calculator
+Categories=Utility;Calculator;
+Terminal=false

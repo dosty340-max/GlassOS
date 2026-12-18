@@ -1,0 +1,14 @@
+[Plugins]
+blurEnabled=true
+contrastEnabled=true
+
+[Effect-blur]
+BlurStrength=11
+NoiseStrength=0
+
+[Xwayland]
+Scale=1
+
+[org.kde.kdecoration2]
+library=org.glassos.decoration
+theme=GlassOS

@@ -1,0 +1,12 @@
+[terminal]
+vt = 1
+
+# Live ISO only: log straight in. The disk installer removes this section.
+[initial_session]
+command = "/usr/bin/glassos-session"
+user = "live"
+
+# ponytail: text login until the glass greeter lands (milestone 4)
+[default_session]
+command = "agreety --cmd /usr/bin/glassos-session"
+user = "_greetd"

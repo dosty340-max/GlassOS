@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset="1" stop-color="#2F7CF6"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B6FF"/><stop offset="1" stop-color="#7A5CF0"/></linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+    <clipPath id="c"><rect x="14" y="14" width="68" height="68" rx="26"/></clipPath>
+  </defs>
+  <rect x="14" y="14" width="68" height="68" rx="26" fill="url(#a)"/>
+  <rect x="46" y="46" width="68" height="68" rx="26" fill="url(#b)" fill-opacity=".88"/>
+  <rect x="46" y="46" width="68" height="68" rx="26" fill="#fff" fill-opacity=".38" clip-path="url(#c)"/>
+  <rect x="15.5" y="15.5" width="65" height="65" rx="24.5" fill="none" stroke="url(#r)" stroke-width="3"/>
+  <rect x="47.5" y="47.5" width="65" height="65" rx="24.5" fill="none" stroke="url(#r)" stroke-width="3"/>
+</svg>

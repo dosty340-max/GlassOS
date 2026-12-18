@@ -1,0 +1,19 @@
+# Root shell on the serial port for automated tests. Only starts when the hypervisor
+# passes "-fw_cfg name=opt/glassos/debug,string=1", which UTM never does.
+[Unit]
+ConditionPathExists=/sys/firmware/qemu_fw_cfg/by_name/opt/glassos/debug/raw
+After=systemd-user-sessions.service systemd-modules-load.service systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+Conflicts=serial-getty@ttyAMA0.service
+
+[Service]
+ExecStart=/bin/bash --norc
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyAMA0
+Environment=PS1= TERM=dumb
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

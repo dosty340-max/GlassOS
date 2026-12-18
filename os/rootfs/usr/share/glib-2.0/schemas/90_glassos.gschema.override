@@ -1,0 +1,10 @@
+[org.gnome.desktop.wm.preferences]
+button-layout=':minimize,maximize,close'
+
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+font-name='Inter 10'
+document-font-name='Inter 10'
+monospace-font-name='JetBrains Mono 10'
+cursor-theme='Bibata-Modern-Classic'
+cursor-size=24

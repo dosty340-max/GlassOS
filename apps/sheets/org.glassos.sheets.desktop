@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Sheets
+Comment=Tables, sums and charts
+Exec=glass-sheets %f
+Icon=org.glassos.sheets
+Terminal=false
+Categories=Office;Spreadsheet;
+MimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;text/csv;text/tab-separated-values;
+StartupNotify=true

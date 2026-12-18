@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Mines
+Exec=glass-mines
+Icon=org.glassos.mines
+Categories=Game;LogicGame;
+Terminal=false

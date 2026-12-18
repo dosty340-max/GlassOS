@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.25)
+project(glass-shell LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Quick ShaderTools)
+find_package(KF6WindowSystem REQUIRED)
+find_package(KF6Service REQUIRED)
+find_package(KF6GlobalAccel REQUIRED)
+find_package(KWayland REQUIRED)
+qt_policy(SET QTP0001 NEW)
+qt_policy(SET QTP0004 NEW)
+
+qt_add_executable(glass-shell main.cpp apps.h apps.cpp glass.h glass.cpp)
+set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+qt_add_qml_module(glass-shell URI Glass VERSION 1.0
+  QML_FILES qml/Theme.qml qml/GlassPanel.qml qml/AppIcon.qml
+            qml/Wallpaper.qml qml/MenuBar.qml qml/Dock.qml qml/StartMenu.qml qml/Main.qml)
+qt_add_shaders(glass-shell "shaders" PREFIX "/" FILES shaders/glass.frag)
+target_link_libraries(glass-shell PRIVATE Qt6::Quick KF6::WindowSystem KF6::Service KF6::GlobalAccel Plasma::KWaylandClient)
+install(TARGETS glass-shell DESTINATION bin)

@@ -1,0 +1,32 @@
+[General]
+count=3
+rules=browser,code,filedialog
+
+# Both open taller than the space above the Dock on a small screen
+[browser]
+Description=Browser starts above the Dock
+wmclass=chromium
+wmclassmatch=2
+size=1140,680
+sizerule=3
+types=1
+
+[code]
+Description=Code starts above the Dock
+wmclass=com.visualstudio.CodeOSS
+wmclassmatch=2
+size=1140,680
+sizerule=3
+types=1
+
+# The file dialog of the browser and Code belongs to them, not into the Dock
+[filedialog]
+Description=File dialog
+wmclass=xdg-desktop-portal-gtk
+wmclassmatch=2
+size=900,560
+sizerule=3
+skiptaskbar=true
+skiptaskbarrule=2
+placement=5
+placementrule=2

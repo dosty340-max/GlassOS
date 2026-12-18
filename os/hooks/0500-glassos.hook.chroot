@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+systemctl enable greetd glassos-debug NetworkManager
+glib-compile-schemas /usr/share/glib-2.0/schemas
+systemctl set-default graphical.target
+systemctl disable getty@tty1 || true
+cat > /etc/os-release <<R
+NAME="GlassOS"
+PRETTY_NAME="GlassOS 0.1"
+ID=glassos
+ID_LIKE=debian
+VERSION_ID="0.1"
+VERSION_CODENAME=trixie
+R
+echo "en_US.UTF-8 UTF-8" > /etc/locale.gen && locale-gen
+echo "LANG=en_US.UTF-8" > /etc/default/locale
+
+# Friendly names and our icons. /usr/local wins over /usr, so package updates keep working.
+A=/usr/local/share/applications
+mkdir -p $A
+sed -e '/^Name\[/d;/^GenericName/d' -e 's/^Name=Chromium.*/Name=Browser/' -e 's/^Icon=.*/Icon=org.glassos.browser/' \
+  /usr/share/applications/chromium.desktop > $A/chromium.desktop
+sed -e 's/^Name=Foot$/Name=Terminal/' -e 's/^Icon=.*/Icon=org.glassos.terminal/' /usr/share/applications/foot.desktop > $A/foot.desktop
+C=com.visualstudio.CodeOSS
+sed -e '/^Name\[/d;/^Keywords\[/d;/^MimeType=/d' -e 's/^Name=VSCodium.*/Name=Code/' -e 's/^Icon=.*/Icon=org.glassos.code/' /usr/share/applications/$C.desktop > $A/$C.desktop
+sed -e 's/^Icon=.*/Icon=org.glassos.code/' /usr/share/applications/$C.UrlHandler.desktop > $A/$C.UrlHandler.desktop
+for a in foot-server footclient vim; do printf '[Desktop Entry]\nType=Application\nName=%s\nExec=%s\nNoDisplay=true\n' $a $a > $A/$a.desktop; done

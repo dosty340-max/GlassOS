@@ -1,0 +1,10 @@
+#!/bin/sh
+# Runs inside the Wayland session. Restarts the shell if it ever crashes.
+# Not for KWin itself: it would wait for the portal, which waits for KWin, and the start would take 25 s longer
+export QT_QPA_PLATFORMTHEME=xdgdesktopportal
+dbus-update-activation-environment --systemd QT_QPA_PLATFORMTHEME WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+xdg-user-dirs-update   # Desktop, Documents, Downloads…
+while [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]; do
+  /usr/bin/glass-shell
+  sleep 1
+done

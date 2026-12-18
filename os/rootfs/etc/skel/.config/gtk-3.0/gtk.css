@@ -1,0 +1,17 @@
+/* The file dialog of the browser and Code is GTK. These are the colours of design/DESIGN.md. */
+window, dialog, .background { background-color: #202329; color: #F5F6F8; }
+headerbar, .titlebar { background: #202329; border: none; box-shadow: none; padding: 10px 14px; }
+headerbar:backdrop { background: #202329; }
+.sidebar, placessidebar, placessidebar list { background-color: #2A2E36; border: none; }
+placessidebar row { border-radius: 10px; margin: 1px 8px; min-height: 32px; }
+placessidebar row:selected { background-color: rgba(255, 255, 255, .16); color: #F5F6F8; }
+treeview.view, .view, scrolledwindow, actionbar, box { background-color: #202329; color: #F5F6F8; }
+treeview.view:selected { background-color: #2F7CF6; color: #FFFFFF; }
+treeview.view header button { background: #202329; border: none; color: rgba(245, 246, 248, .65); }
+entry { background: #2A2E36; border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px; box-shadow: none; color: #F5F6F8; min-height: 32px; }
+entry:focus { border-color: #2F7CF6; box-shadow: 0 0 0 1px #2F7CF6; }
+button { background: #2A2E36; border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px; box-shadow: none; text-shadow: none; color: #F5F6F8; }
+button:hover { background: #343943; }
+button.suggested-action { background: #2F7CF6; color: #FFFFFF; border-color: transparent; }
+button:disabled { opacity: .5; }
+placessidebar box, placessidebar viewport, actionbar box { background-color: transparent; }
